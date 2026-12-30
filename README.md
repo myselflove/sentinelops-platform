@@ -27,7 +27,7 @@ When a Kubernetes workload fails (such as an `OOMKilled` container), Prometheus 
 
 ## Architecture
 
-![SentinelOps System Architecture](proof/architecture/system-architecture.jpg)
+![SentinelOps AWS EKS, GitOps & Human-Gated AIOps Architecture](public/assets/sentinelops-architecture.png)
 
 ### Incident-to-Remediation Pipeline
 
@@ -46,6 +46,31 @@ flowchart LR
     I -->|Approved| J[GitHub Pull Request]
     J --> K[Argo CD GitOps Sync]
 ```
+
+---
+
+## Live & Local URLs
+
+> **Note**: The AWS demo environment (`*.demo.lovekumar.dev`) is currently decommissioned to eliminate cloud cost. Local URLs are defined in `devops/local/docker-compose.yml` and `devops/scripts/run-local-demo.sh`. Do not hardcode real passwords or secrets; configure `POSTGRES_PASSWORD` and `JWT_SECRET` via `.env`.
+
+| Service | Historical AWS Host | Local URL | Port |
+| :--- | :--- | :--- | :--- |
+| **Boutique Frontend** (React + Vite) | `https://demo.lovekumar.dev` *(decommissioned)* | `http://localhost:3000` | `3000` |
+| **API Gateway** (Node.js / Express) | `https://demo.lovekumar.dev/api` *(decommissioned)* | `http://localhost:3001` | `3001` |
+| **Auth Service** (Node.js / Express) | ClusterIP only | `http://localhost:3002` | `3002` |
+| **PostgreSQL 15** (`auth_db`) | ClusterIP StatefulSet | `localhost:5432` | `5432` |
+| **AIOps Agent** (Python + LangGraph) | ClusterIP only | Internal `:8080` | `8080` |
+| **Prometheus** | ClusterIP / port-forward | `http://localhost:9090` | `9090` |
+| **Grafana** | `https://grafana.demo.lovekumar.dev` *(decommissioned)* | `http://localhost:3007` | `3007:3000` |
+| **Argo CD** | `https://argocd.demo.lovekumar.dev` *(decommissioned)* | `kubectl port-forward` | `443` |
+
+### Application Screenshots (Local 1440×900 Playwright Captures)
+
+Captured locally against the React + Vite frontend (`http://localhost:3000`, without the backend API or Docker stack running).
+
+| Storefront Home | Sign-In Page |
+| :---: | :---: |
+| ![Boutique Storefront Home (1440x900)](public/assets/storefront-home.png) | ![Boutique Sign-In Page (1440x900)](public/assets/storefront-login.png) |
 
 ---
 
